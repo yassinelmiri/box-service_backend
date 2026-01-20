@@ -1,0 +1,446 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+
+// model User {
+//   id          Int       @id @default(autoincrement())
+//   email       String    @unique
+//   password    String
+//   firstName   String
+//   lastName    String
+//   address     String?
+//   city        String?
+
+//   postalCode  String?
+//   country     String?
+//   phone       String?
+//   role        Role      @default(ADMIN)
+//   createdAt   DateTime  @default(now())
+//   updatedAt   DateTime  @updatedAt
+
+//   @@index([email])
+// }
+
+// model Customer {
+//   id          Int       @id @default(autoincrement())
+//   email       String    @unique
+//   firstName   String
+//   lastName    String
+//   address     String?
+//   city        String?
+//   postalCode  String?
+//   country     String?
+//   phone       String?
+//   role        Role      @default(CUSTOMER)
+//   bookings    Booking[]
+//   createdAt   DateTime  @default(now())
+//   updatedAt   DateTime  @updatedAt
+// }
+
+// //waiting list 
+
+// enum Role {
+//   ADMIN
+//   CUSTOMER
+//   MANAGER
+// }
+
+// model StorageCenter {
+//   id          Int       @id @default(autoincrement())
+//   name        String
+//   description String?
+//   address     String
+//   city        String
+//   country     String
+//   postalCode  String
+//   lat         Float
+//   lng         Float
+//   units       Unit[]
+//   bookings    Booking[]
+//   createdAt   DateTime  @default(now())
+//   updatedAt   DateTime  @updatedAt
+
+//   @@index([lat, lng])
+// }
+
+// model Unit {
+//   id              Int       @id @default(autoincrement())
+//   height          Float
+//   width           Float
+//   length          Float
+//   volume          Float      @default(0) // This will be updated dynamically
+//   pricePerMonth   Decimal    @default(0)
+//   available       Boolean    @default(true)
+//   images          String[]  @default([])
+//   code            String
+//   storageCenter  StorageCenter? @relation(fields: [storageCenterId], references: [id]) // Optional
+//   storageCenterId Int?
+//   waitingList     WaitingList[]
+//   bookings        Booking[]
+//   features        String[]
+//   createdAt       DateTime  @default(now())
+//   updatedAt       DateTime  @updatedAt
+// }
+
+
+
+// // enum UnitType {
+// //   STORAGE
+// //   PARKING
+// //   OFFICE
+// // }
+
+// model Booking {
+//   id              Int       @id @default(autoincrement())
+//   customer        Customer  @relation(fields: [customerId], references: [id])
+//   customerId      Int
+//   unit            Unit      @relation(fields: [unitId], references: [id])
+//   unitId          Int
+//   startDate       DateTime
+//   durationMonths  Int
+//   status          BookingStatus @default(PENDING)
+//   paymentStatus   PaymentStatus @default(PENDING)
+//   totalPrice      Decimal
+//   services        BookingService[]
+//   createdAt       DateTime  @default(now())
+//   updatedAt       DateTime  @updatedAt
+//   StripePaymentId String?
+//   StorageCenter StorageCenter[]
+// }
+
+// enum BookingStatus {
+//   PENDING
+//   CONFIRMED
+//   COMPLETED
+//   CANCELLED
+// }
+
+// enum PaymentStatus {
+//   PENDING
+//   PAID
+//   FAILED
+//   REFUNDED
+// }
+
+// model Service {
+//   id          Int       @id @default(autoincrement())
+//   name        String
+//   description String?
+//   price       Decimal
+//   bookings    BookingService[]
+//   // centers     StorageCenter[]
+// }
+
+// model BookingService {
+//   booking     Booking @relation(fields: [bookingId], references: [id])
+//   bookingId   Int
+//   serviceId   Int
+//   quantity    Int     @default(1)
+//   service     Service @relation(fields: [serviceId], references: [id])
+//   createdAt   DateTime @default(now())
+//   updatedAt   DateTime @updatedAt
+//   @@id([bookingId, serviceId])
+// }
+
+// // model Media {
+// //   id              Int       @id @default(autoincrement())
+// //   url             String
+// //   type            MediaType @default(IMAGE)
+// //   storageCenter   StorageCenter @relation(fields: [storageCenterId], references: [id])
+// //   storageCenterId Int
+// // }
+
+// // enum MediaType {
+// //   IMAGE
+// //   VIDEO
+// //   PDF
+// // }
+
+// //waiting list
+// model WaitingList {
+//   id              Int       @id @default(autoincrement())
+//   email           String
+//   phone           String?
+//   description     String?
+//   startDate       DateTime
+//   endDate         DateTime
+//   role            Role      @default(CUSTOMER)  // Ensure CUSTOMER is in the Role enum
+//   unit        Unit?   @relation(fields: [unitId], references: [id]) // Required relation
+//   unitId      Int?
+//   createdAt       DateTime  @default(now())
+//   updatedAt       DateTime  @updatedAt
+// }
+
+////whit crm
+
+enum Role {
+  ADMIN
+  CUSTOMER
+  MANAGER
+  SALES
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  CONVERTED
+  LOST
+}
+
+enum CommunicationType {
+  EMAIL
+  CALL
+  MEETING
+  MESSAGE
+}
+
+enum TaskStatus {
+  PENDING
+  COMPLETED
+  CANCELLED
+}
+
+enum InvoiceStatus {
+  UNPAID
+  PAID
+  OVERDUE
+}
+
+model User {
+  id          Int       @id @default(autoincrement())
+  email       String    @unique
+  password    String
+  firstName   String
+  lastName    String
+  address     String?
+  city        String?
+  postalCode  String?
+  country     String?
+  phone       String?
+  role        Role      @default(ADMIN)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  assignedLeads Lead[]
+  tasks         Task[]
+  communications Communication[]
+
+  @@index([email])
+}
+
+model Customer {
+  id          Int       @id @default(autoincrement())
+  email       String    @unique
+  password    String?
+  firstName   String
+  lastName    String
+  address     String?
+  city        String?
+  postalCode  String?
+  country     String?
+  phone       String?
+  role        Role      @default(CUSTOMER)
+  bookings    Booking[]
+  communications Communication[]
+  invoices    Invoice[]
+  contracts   Contract[]
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model StorageCenter {
+  id          Int       @id @default(autoincrement())
+  name        String
+  description String?
+  address     String
+  city        String
+  country     String
+  postalCode  String
+  lat         Float
+  lng         Float
+  units       Unit[]
+  bookings    Booking[]
+  available   Boolean   @default(true)
+  codeGate    String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([lat, lng])
+}
+
+model Unit {
+  id              Int       @id @default(autoincrement())
+  // height          Float
+  // width           Float
+  // length          Float
+  volume          Float      @default(0) // This will be updated dynamically
+  pricePerMonth   Decimal    @default(0)
+  available       Boolean    @default(true)
+  images          String[]   @default([])
+  code            String
+  storageCenter   StorageCenter? @relation(fields: [storageCenterId], references: [id]) 
+  storageCenterId Int?
+  waitingList     WaitingList[]
+  contracts       Contract[]
+  bookings        Booking[]
+  features        String[]
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model volume {
+  id              Int       @id @default(autoincrement())
+  value          Float
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model Booking {
+  id              Int       @id @default(autoincrement())
+  customer        Customer  @relation(fields: [customerId], references: [id])
+  customerId      Int
+  unit            Unit      @relation(fields: [unitId], references: [id])
+  unitId          Int
+  startDate       DateTime
+  durationMonths  Int
+  status          BookingStatus @default(PENDING)
+  paymentStatus   PaymentStatus @default(PENDING)
+  monthlyPayment  Boolean @default(false)
+  totalPrice      Decimal
+  services        BookingService[]
+  contracts       Contract[]
+  
+  servicesCount   Int     @default(0)
+  StorageCenter StorageCenter[]
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  StripePaymentId String?
+}
+
+model Service {
+  id          Int       @id @default(autoincrement())
+  name        String
+  description String?
+  price       Decimal
+  bookings    BookingService[]
+}
+
+model BookingService {
+  booking     Booking @relation(fields: [bookingId], references: [id])
+  bookingId   Int
+  serviceId   Int
+  quantity    Int     @default(1)
+  service     Service @relation(fields: [serviceId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@id([bookingId, serviceId])
+}
+
+// CRM Additions
+model Lead {
+  id          Int       @id @default(autoincrement())
+  name        String
+  email       String    @unique
+  phone       String?
+  status      LeadStatus @default(NEW)
+  source      String?
+  assignedTo  User?      @relation(fields: [userId], references: [id])
+  userId      Int?
+  notes       String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Communication {
+  id          Int       @id @default(autoincrement())
+  customer    Customer? @relation(fields: [customerId], references: [id])
+  customerId  Int?
+  type        CommunicationType
+  details     String?
+  user        User?      @relation(fields: [userId], references: [id])
+  userId      Int?
+  createdAt   DateTime  @default(now())
+}
+
+model Task {
+  id          Int       @id @default(autoincrement())
+  title       String
+  description String?
+  assignedTo  User? @relation(fields: [userId], references: [id])
+  userId      Int?
+  dueDate     DateTime
+  status      TaskStatus @default(PENDING)
+  createdAt   DateTime  @default(now())
+}
+
+model Invoice {
+  id          Int       @id @default(autoincrement())
+  customer    Customer  @relation(fields: [customerId], references: [id])
+  customerId  Int
+  totalAmount Decimal
+  status      InvoiceStatus @default(UNPAID)
+  dueDate     DateTime
+  createdAt   DateTime  @default(now())
+}
+
+model WaitingList {
+  id              Int       @id @default(autoincrement())
+  email           String
+  phone           String?
+  description     String?
+  startDate       DateTime
+  // endDate         DateTime
+  role            Role      @default(CUSTOMER)  
+  unit            Unit?   @relation(fields: [unitId], references: [id]) 
+  unitId          Int?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+//cotract
+model Contract {
+  id              Int       @id @default(autoincrement())
+  customer        Customer  @relation(fields: [customerId], references: [id])
+  customerId      Int
+  booking        Booking  @relation(fields: [bookingId], references: [id])
+  bookingId      Int
+  unit            Unit      @relation(fields: [unitId], references: [id])
+  //costumerSugnature base64
+  customerSignature String?
+  unitId          Int
+  startDate       DateTime
+  endDate         DateTime
+  totalPrice      Decimal
+  status          BookingStatus @default(PENDING)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model Soldes {
+  id              Int       @id @default(autoincrement())
+  solde Int
+  createdAt DateTime @default(now())
+}

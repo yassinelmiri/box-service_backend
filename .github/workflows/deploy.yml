@@ -1,0 +1,49 @@
+# name: Deploy Backend to Server on Push to Dev Branch
+
+# on:
+#   push:
+#     branches:
+#       - dev
+
+# jobs:
+#   deploy:
+#     runs-on: ubuntu-latest
+
+#     steps:
+#       - name: Checkout Repository
+#         uses: actions/checkout@v3
+
+#       - name: Set up Node.js
+#         uses: actions/setup-node@v3
+#         with:
+#           node-version: 23
+
+#       - name: Install Dependencies
+#         run: npm install --force
+
+#       - name: Generate Prisma Client
+#         run: npx prisma generate
+
+#       - name: Create .env file
+#         run: echo "hi" > .env
+
+#       - name: Build Docker Image
+#         run: docker build -t box_backend:latest .
+
+#       - name: Push Docker Image to Docker Hub
+#         run: |
+#           echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+#           docker tag box_backend:latest mfagri/box_backend:latest
+#           docker push mfagri/box_backend:latest  # Fixed push command
+#       - name: SSH into Server and Deploy
+#         uses: appleboy/ssh-action@v0.1.10
+#         with:
+#           host: ${{ secrets.SERVER_HOST }}
+#           username: ${{ secrets.SERVER_USER }}
+#           key: ${{ secrets.SERVER_SSH_PRIVATE_KEY }}
+#           script: |
+#             echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+#             docker pull mfagri/box_backend:latest
+#             docker stop backend-container || true
+#             docker rm backend-container || true
+#             docker run -d --name backend-container -p 3300:3300 mfagri/box_backend:latest

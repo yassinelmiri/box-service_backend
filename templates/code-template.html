@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Confirmation Paiement - Vos codes d'accès</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+      }
+      .keybox-code {
+        font-weight: bold;
+        color: #e11010;
+        font-size: 18px;
+        font-weight: bold;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 30px;
+        justify-content: center;
+      }
+      .logo {
+        max-width: 200px;
+        margin-right: 20px;
+      }
+      .logo img {
+        width: 100%;
+      }
+      .title {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+      .subtitle {
+        font-size: 18px;
+        color: #3f51b5;
+        margin-bottom: 30px;
+      }
+      .access-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 30px;
+      }
+      .access-table th {
+        background-color: #0033ff;
+        color: white;
+        padding: 10px;
+        text-align: left;
+        font-weight: bold;
+      }
+      .access-table td {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+      }
+      .access-table tr:nth-child(even) {
+        background-color: #f5f5f5;
+      }
+      .plan-link {
+        color: #3f51b5;
+        text-decoration: none;
+        font-weight: bold;
+      }
+      .key-note {
+        font-style: italic;
+      }
+      .footer {
+        margin-top: 40px;
+        font-size: 12px;
+        color: #666;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="logo">
+          <img src="https://box-service.eu/assets/image/logo.png" alt="box_services" />
+        </div>
+      </div>
+
+      <div class="title">Confirmation Paiement - Vos codes d'accès</div>
+
+      <div class="subtitle">Merci de conserver ces données :</div>
+
+      <table class="access-table">
+        <tr>
+          <th colspan="2">Vos codes d'accès</th>
+        </tr>
+        <tr>
+          <td>Centre de stockage</td>
+          <td>{{storageInfo.center}}</td>
+        </tr>
+        <tr>
+          <td>Adresse</td>
+          <td>
+            {{storageInfo.address}} (<a
+              href="{{storageInfo.gpsCoordinates}}">)
+          </td>
+        </tr>
+        <tr>
+          <td>Coordonnées GPS</td>
+          <td>{{storageInfo.gpsCoordinates}}</td>
+        </tr>
+        <tr>
+          <td>Code d'accès box</td>
+          <td>{{accessCodes.portal}}</td>
+        </tr>
+        <tr>
+          <td>Code d'accès portail</td>
+          <td>{{accessCodes.portalcenter}}</td>
+        </tr>
+        <tr>
+          <td>Mise à disposition du box le</td>
+          <td>{{storageInfo.availabilityDate}}</td>
+        </tr>
+        <tr>
+          <td>Numéro du box</td>
+          <td>{{storageInfo.boxNumber}}</td>
+        </tr>
+        <tr>
+          <td>Taille box</td>
+          <td>{{storageInfo.boxSize}}</td>
+        </tr>
+        <tr>
+          <td>
+            Code ouverture boite à clé<br />N°{{accessCodes.keyboxNumber}}
+          </td>
+          <td class="keybox-code">
+            {{accessCodes.keyboxCode}}<br />
+            <span class="key-note"
+              >Vous y trouverez la clé permettant d'ouvrir le cadenas situé sur
+              votre box.</span
+            >
+          </td>
+        </tr>
+      </table>
+
+      <div class="footer">
+        <p>
+          box_services.com - Le réseau national de garde-meubles libre-service
+        </p>
+        <p>
+          En cas de besoin d'assistance: support@box_services.com ou 01 23 45 67
+          89
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

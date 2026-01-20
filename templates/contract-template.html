@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Contrat de Stockage</title>
+    <style>
+      body {
+        font-family: 'Helvetica', Arial, sans-serif;
+        font-size: 9pt; /* Base font size */
+        line-height: 1.4;
+        color: #333;
+        margin: 0;
+        padding: 30px; /* Simulate margins */
+        background-color: white;
+        width: 210mm; /* Approx A4 width */
+        box-sizing: border-box;
+      }
+      .header,
+      .footer,
+      .section {
+        margin-bottom: 15px;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+      }
+      .header .logo-address img {
+        max-width: 100px; /* Adjust as needed */
+        margin-bottom: 5px;
+      }
+      .header .contact-address {
+        text-align: right;
+      }
+      .docusign-id {
+        font-size: 8pt;
+        color: #666;
+        text-align: right;
+        margin-bottom: 10px;
+      }
+      .main-title {
+        font-size: 14pt;
+        font-weight: bold;
+        text-align: center;
+        text-decoration: underline;
+        margin-bottom: 5px;
+      }
+      .sub-title {
+        font-size: 10pt;
+        text-align: center;
+        margin-bottom: 10px;
+      }
+      .section-title {
+        font-weight: bold;
+        font-size: 10pt;
+        text-transform: uppercase;
+        border-bottom: 1px solid #2214e4; /* Orange underline */
+        border-top: 1px solid #2214e4; /* Orange underline */
+        padding: 3px 0;
+        margin-bottom: 10px;
+        color: #333;
+      }
+      .company-info,
+      .client-info,
+      .terms-details p,
+      .sepa-intro p,
+      .auth-text p {
+        margin-bottom: 5px;
+      }
+      strong {
+        font-weight: bold;
+      }
+      .signature-section {
+        display: flex;
+        justify-content: space-around; /* Space out boxes */
+        margin-top: 20px;
+        margin-bottom: 20px;
+      }
+      .signature-box {
+        border: 1px solid #2214e4; /* Orange border */
+        padding: 10px;
+        width: 45%; /* Adjust width */
+        height: 80px; /* Fixed height for signature area */
+        position: relative; /* For text positioning inside */
+        font-size: 8pt;
+      }
+      .signature-box .label {
+        font-weight: bold;
+        margin-bottom: 5px;
+        display: block;
+      }
+      .signature-box .signed-text {
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+        font-style: italic;
+        color: #555;
+      }
+      .auth-section {
+        margin-top: 15px;
+      }
+      .auth-signature-line {
+        margin-top: 15px;
+        padding-bottom: 20px; /* Space for signature */
+        border-bottom: 1px solid #333;
+        width: 60%;
+      }
+      .sepa-section {
+        margin-top: 15px;
+      }
+      .sepa-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Two columns */
+        gap: 15px;
+        margin-top: 10px;
+      }
+      .sepa-box {
+        border: 1px solid #2214e4; /* Orange border */
+        padding: 10px;
+        font-size: 8pt;
+      }
+      .sepa-box h5 {
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-top: 0;
+        margin-bottom: 8px;
+        font-size: 8.5pt;
+      }
+      .sepa-box p {
+        margin: 3px 0;
+      }
+      .sepa-signature-box {
+        grid-column: 2 / 3; /* Span second column */
+        grid-row: 2 / 3; /* Position in second row */
+        border: 1px solid #2214e4;
+        padding: 10px;
+        height: 50px; /* Adjust height */
+      }
+      .sepa-signature-box h5 {
+        margin-top: 0;
+        font-size: 8.5pt;
+        font-weight: bold;
+      }
+
+      .rum-box {
+        grid-column: 1 / 2; /* Span first column */
+        grid-row: 3 / 4; /* Position in third row */
+      }
+      .payment-type {
+        grid-column: 2 / 3; /* Span second column */
+        grid-row: 3 / 4; /* Position in third row */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 9pt;
+        border: 1px solid #2214e4;
+        padding: 10px;
+      }
+      .checkbox {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border: 1px solid #333;
+        margin-right: 5px;
+        vertical-align: middle;
+        text-align: center;
+        line-height: 10px; /* Center the X */
+      }
+      .checkbox.checked {
+        /* Use pseudo-element or text for checkmark */
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="logo-address">
+        <strong> box-service.eu</strong><br />
+        <img src="{{logo}}" />
+      </div>
+      <div class="contact-address">
+        <strong>Adresse de correspondance</strong><br />
+        SCI Millet<br />
+        15 Allée DE L AUNIS<br />
+        <!-- Corrected typo -->
+        17620 ECHILLAIS
+      </div>
+    </div>
+
+    <div class="main-title">
+      Contrat de mise à disposition d’un box de stockage
+    </div>
+    <div class="sub-title">
+      Le présent contrat est soumis aux Conditions Générales de Mise à
+      disposition d’un box.
+    </div>
+
+    <div class="section company-info">
+      <div class="section-title">
+        – SOCIÉTÉ – Licencié membre indépendant du réseau box-service.eu
+      </div>
+      <p>SCI Millet, 15 ALL DE L AUNIS, 17620 ECHILLAIS France</p>
+      <!-- Corrected typo -->
+    </div>
+
+    <div class="section client-info">
+      <div class="section-title">– CLIENT –</div>
+      <p>
+        Nom : <strong>{{clientInfo.lastName}}</strong>      Prénom :
+        <strong>{{clientInfo.firstName}}</strong>
+      </p>
+      <p>Adresse : {{clientInfo.address}}</p>
+      <p>
+        Téléphone : <strong>{{clientInfo.phone}}</strong>
+             Email : {{clientInfo.email}}
+      </p>
+    </div>
+
+    <div class="section terms-details">
+      <div class="section-title">– TERMES DU CONTRAT –</div>
+      <p>
+        <strong>Entre les deux parties, il a été convenu ce qui suit :</strong
+        ><br />
+        <strong>Désignation</strong> - La Société met à disposition du Client le
+        box numéro : <strong>{{contractTerms.boxNumber}}</strong> d'une surface
+        d'environ <strong>{{contractTerms.surface}}</strong> m2 situé dans le
+        centre de stockage désigné ci-dessus.
+      </p>
+      <p>
+        <strong>Date d'effet et durée</strong> - Le présent contrat prend effet
+        à compter du : <strong>{{contractTerms.startDate}}</strong> pour une
+        durée d'un <strong>{{contractTerms.duration}}</strong> mois renouvelable
+        tacitement pour une même durée, sauf dénonciation par l'une des parties
+        conformément à l'article 4 des Conditions Générales.
+      </p>
+      <p>
+        <strong>Prix mensuel assurance incluse</strong> - Le tarif mensuel pour
+        la mise à disposition du box est actuellement fixé à
+        <strong>{{contractTerms.monthlyPrice}}€ TTC</strong>. Ce tarif pourra
+        être modifié conformément aux dispositions de l'article 8 des Conditions
+        Générales.
+      </p>
+      <p>
+        <strong>Prise de possession</strong> - La remise au Client, sous forme
+        de prêt, d'un système de fermeture servant à la fermeture du box, vaut
+        prise de possession (pour information, Valeur du système de fermeture :
+        120 € HT).
+      </p>
+      <p>
+        <strong>Assurance</strong> - La société d'exploitation a souscrit un
+        contrat d'assurance dont le client est bénéficiaire. Les informations
+        sont disponibles sur
+        https://www.assurance-box_serviceage.fr/partenariats/box_service/
+      </p>
+      <p>
+        <strong>Déclaration</strong> - Le Client reconnaît, par la signature du
+        contrat, avoir reçu un exemplaire du présent contrat ainsi que des
+        Conditions Générales de mise à disposition auxquelles il adhère sans
+        restriction.
+      </p>
+    </div>
+    <div class="signature-section">
+      <div class="signature-box">
+        <span class="label">– SOCIÉTÉ –</span>
+        <!-- <p>SCI Millet</p> -->
+        <!-- Placeholder for signature image or space -->
+
+        <div style="height: 30px">
+          <img
+            src="{{companysignature}}"
+            alt="Signature Société"
+            style="
+              display: block;
+              max-width: 90%;
+              max-height: 45px;
+              margin-top: 5px;
+            "
+          />
+        </div>
+      </div>
+      <div class="signature-box">
+        <span class="label">– CLIENT –</span>
+        <!-- Placeholder for signature image or space -->
+        <div style="height: 30px">
+          <img
+            src="{{clientInfo.signature}}"
+            alt="Signature Client"
+            style="
+              display: block;
+              max-width: 90%;
+              max-height: 45px;
+              margin-top: 5px;
+            "
+          />
+        </div>
+        <span class="signed-text">« Lu et approuvé »</span>
+      </div>
+    </div>
+
+    <div class="section auth-section">
+      <div class="section-title">
+        – AUTORISATION D'ACCÈS AU BOX ET DE TRANSFERT DE PROPRIÉTÉ –
+      </div>
+      <p class="auth-text">
+        Je soussigné,
+        <strong>{{clientInfo.firstName}} {{clientInfo.lastName}}</strong>
+        accepte sans réserve d’autoriser la Société à accéder au box ainsi que
+        le transfert de propriété dès l’instant où les conditions prévues à
+        l’article 15 des CG seraient réunies. Dans ces conditions, je déclare
+        abandonner au profit de la Société les biens meubles sis dans le box de
+        stockage désigné au présent contrat. La Société reprendrait alors la
+        disposition du box de stockage par la vente des biens qui y sont
+        contenus (le produit de la vente venant diminuer le montant de ma dette)
+        ou par la mise au rebut des biens et meubles sans valeur marchande. Par
+        ailleurs, je prends connaissance que la Société se réserve le droit de
+        poursuivre le recouvrement de la créance restant due (art. 15 des CG).
+      </p>
+      <div
+        class="signature-box"
+        style="width: 45%; margin-top: 10px; height: 80px; border-color: #aaa"
+      >
+        <!-- Smaller signature box -->
+        <span class="label">– CLIENT –</span>
+        <div style="height: 30px">
+          <img
+            src="{{clientInfo.signature}}"
+            alt="Signature Client"
+            style="
+              display: block;
+              max-width: 90%;
+              max-height: 45px;
+              margin-top: 5px;
+            "
+          />
+        </div>
+        <span class="signed-text">« Bon pour transfert de propriété »</span>
+      </div>
+    </div>
+
+    <div class="section sepa-section">
+      <div class="section-title">– MANDAT DE PRÉLÈVEMENT SEPA –</div>
+      <p class="sepa-intro">
+        En signant ce formulaire de mandat, vous autorisez la Société à envoyer
+        des instructions à votre banque pour débiter votre compte et la banque à
+        débiter votre compte conformément aux instructions de la Société. Vous
+        bénéficiez du droit d'être remboursé par votre banque selon les
+        conditions décrites dans la convention que vous avez passée avec elle.
+        Une demande de remboursement doit être présentée dans les 8 semaines
+        suivant la date de débit de votre compte pour un prélèvement autorisé.
+      </p>
+      <div class="sepa-grid">
+        <div class="sepa-box account-holder-box">
+          <h5>TITULAIRE DU COMPTE À DÉBITER</h5>
+          <p>{{clientInfo.firstName}} {{clientInfo.lastName}}</p>
+        </div>
+        <div class="sepa-box creditor-box">
+          <h5>ORGANISME CRÉANCIER</h5>
+          <p>box_service.eu<br />15 Allée DE L AUNIS<br />17620 ECHILLAIS</p>
+          <p><strong>NUMERO ICS</strong><br />400434999</p>
+          <!-- Assuming static -->
+        </div>
+        <div class="sepa-box rum-box">
+          <h5>RÉFÉRENCE UNIQUE DU MANDAT</h5>
+          <p>Communiquée 48h avant le 1er prélèvement</p>
+          <!-- Assuming static -->
+        </div>
+       
+
+        <div class="payment-type">
+          <span class="checkbox"
+            >{{clientInfo.isMonthly}}</span
+          >
+          Prélèvement unique     
+          <span class="checkbox"
+            >{{clientInfo.isYearly}}</span
+          >
+          Prélèvement récurrent
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
